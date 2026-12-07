@@ -67,6 +67,14 @@ test("CS2: só jogos não encerrados dos 5 times, com nome curto e formato", () 
   assert.ok(ev.every((e) => e.esporte === "cs"));
 });
 
+test("CS2: cartão novo (2026-12, com data-match-timestamp) é lido; jogo encerrado fica de fora", () => {
+  const ev = f.lerLiquipedia(lerJson("tests", "fixtures", "liquipedia-matches-2026-12.json"), 1796700000 * 1000);
+  assert.deepEqual(ev.map((e) => e.titulo), ["FURIA x Team Spirit"]);
+  assert.equal(ev[0].competicao, "PGL Major Singapore 2026");
+  assert.equal(ev[0].detalhe, "MD3");
+  assert.equal(ev[0].inicio, new Date(1796990400 * 1000).toISOString());
+});
+
 test("CS2: nome parecido (FURIA fe, Legacy Academy) não entra; jogo repetido conta uma vez", () => {
   const cartao = (time, ts) => `<div class="match-ticker-card"><span class="timer-object" data-timestamp="${ts}">x</span></span><div>Final - Bo3</div>` +
     `<div class="team-name">${time}</div><div class="team-name">NAVI</div>` +

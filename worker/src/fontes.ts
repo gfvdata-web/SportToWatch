@@ -145,7 +145,8 @@ const desentidade = (s: string) =>
 export function lerLiquipedia(dados: unknown, agora: number): Evento[] {
   const html = (dados as any)?.parse?.text;
   if (typeof html !== "string") throw new Error("Liquipedia sem parse.text");
-  const cartoes = html.split(/<div class="match-ticker-card">/).slice(1);
+  // Desde 2026-12 o cartão traz atributos (data-match-timestamp...): aceitar com ou sem eles.
+  const cartoes = html.split(/<div class="match-ticker-card"[\s>]/).slice(1);
   const vistos = new Set<string>();
   const eventos: Evento[] = [];
   for (const c of cartoes) {
