@@ -385,6 +385,6 @@
         android:includeFontPadding="false"
         android:text="@string/widget_sem_conexao"
         android:textColor="@color/widget_ao_vivo"
-        android:textSize="9sp"
+        android:textSize="11sp"
         android:visibility="gone" />
 </FrameLayout>
